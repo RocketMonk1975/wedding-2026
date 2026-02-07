@@ -1,0 +1,534 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anh & Nga - Wedding Menu</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600&family=Great+Vibes&family=Cormorant+Garamond:wght@300;400;600&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #ffeef8 0%, #ffe8e8 50%, #fff5ee 100%);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            font-family: 'Cormorant Garamond', serif;
+        }
+        
+        .container {
+            background: linear-gradient(to bottom, #fff9f5, #fffaf7);
+            max-width: 900px;
+            width: 100%;
+            padding: 60px 50px;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .container::before {
+            content: '';
+            position: absolute;
+            top: -100px;
+            left: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 182, 193, 0.3), transparent);
+            border-radius: 50%;
+        }
+        
+        .container::after {
+            content: '';
+            position: absolute;
+            bottom: -100px;
+            right: -100px;
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(255, 218, 185, 0.3), transparent);
+            border-radius: 50%;
+        }
+        
+        .content {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .page {
+            display: none;
+        }
+        
+        .page.active {
+            display: block;
+            animation: fadeIn 0.5s ease-in;
+        }
+        
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        
+        .logo {
+            text-align: center;
+            margin-bottom: 10px;
+        }
+        
+        .logo h1 {
+            font-family: 'Cinzel', serif;
+            font-size: 48px;
+            font-weight: 600;
+            color: #4a4a4a;
+            letter-spacing: 8px;
+            text-transform: uppercase;
+        }
+        
+        .logo .gypsy-text span:nth-child(5) {
+            color: #e8a5a5;
+        }
+        
+        .tagline {
+            text-align: center;
+            font-size: 14px;
+            color: #8b7355;
+            letter-spacing: 3px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+        }
+        
+        .names {
+            text-align: center;
+            font-family: 'Great Vibes', cursive;
+            font-size: 72px;
+            color: #a67c52;
+            margin-bottom: 20px;
+            line-height: 1;
+        }
+        
+        .subtitle {
+            text-align: center;
+            font-size: 20px;
+            color: #6b6b6b;
+            margin-bottom: 50px;
+            font-style: italic;
+        }
+        
+        .divider {
+            text-align: center;
+            margin: 20px 0;
+            color: #d4a574;
+            font-size: 24px;
+        }
+        
+        /* Home page styles */
+        .menu-options {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            margin-top: 40px;
+            flex-wrap: wrap;
+        }
+        
+        .menu-card {
+            flex: 1;
+            min-width: 280px;
+            max-width: 350px;
+            background: white;
+            border: 2px solid #e8a5a5;
+            border-radius: 15px;
+            padding: 35px 25px;
+            text-align: center;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+        
+        .menu-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px rgba(232, 165, 165, 0.3);
+            border-color: #d4a574;
+        }
+        
+        .menu-card h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 32px;
+            color: #8b5a3c;
+            margin-bottom: 15px;
+            font-weight: 600;
+            letter-spacing: 2px;
+        }
+        
+        .menu-card p {
+            font-size: 17px;
+            color: #777;
+            line-height: 1.7;
+            margin-bottom: 20px;
+        }
+        
+        .menu-card .icon {
+            font-size: 48px;
+            margin-bottom: 15px;
+            display: block;
+        }
+        
+        .menu-card .btn {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #e8a5a5, #d4a574);
+            color: white;
+            border-radius: 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 15px;
+            letter-spacing: 1px;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+            border: none;
+            cursor: pointer;
+        }
+        
+        .menu-card:hover .btn {
+            background: linear-gradient(135deg, #d4a574, #8b5a3c);
+        }
+        
+        /* Menu page styles */
+        .menu-label {
+            text-align: center;
+            font-family: 'Cinzel', serif;
+            font-size: 20px;
+            color: #8b5a3c;
+            letter-spacing: 2px;
+            margin-bottom: 30px;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+        
+        .section-title h2 {
+            font-family: 'Cinzel', serif;
+            font-size: 28px;
+            color: #8b5a3c;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+        
+        .section-title p {
+            font-size: 18px;
+            color: #6b6b6b;
+            font-style: italic;
+            margin-bottom: 5px;
+        }
+        
+        .menu-item {
+            margin: 35px 0;
+            padding: 0 20px;
+        }
+        
+        .menu-item h3 {
+            font-family: 'Cinzel', serif;
+            font-size: 22px;
+            color: #8b5a3c;
+            font-weight: 600;
+            margin-bottom: 8px;
+            text-align: center;
+        }
+        
+        .menu-item.western h3 {
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .menu-item .description {
+            font-size: 18px;
+            color: #5a5a5a;
+            text-align: center;
+            line-height: 1.6;
+            margin-bottom: 8px;
+        }
+        
+        .menu-item .vietnamese {
+            font-size: 19px;
+            color: #777;
+            text-align: center;
+            font-style: italic;
+            line-height: 1.6;
+        }
+        
+        .floral-accent {
+            text-align: center;
+            margin: 40px 0 20px;
+            color: #e8a5a5;
+            font-size: 36px;
+        }
+        
+        .back-button {
+            text-align: center;
+            margin-top: 30px;
+        }
+        
+        .back-button button {
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #e8a5a5, #d4a574);
+            color: white;
+            border: none;
+            border-radius: 25px;
+            font-family: 'Cinzel', serif;
+            font-size: 16px;
+            letter-spacing: 1px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-transform: uppercase;
+        }
+        
+        .back-button button:hover {
+            background: linear-gradient(135deg, #d4a574, #8b5a3c);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(139, 90, 60, 0.3);
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                padding: 50px 30px;
+            }
+            
+            .logo h1 {
+                font-size: 38px;
+            }
+            
+            .names {
+                font-size: 60px;
+            }
+            
+            .menu-options {
+                gap: 25px;
+            }
+            
+            .menu-card {
+                min-width: 100%;
+            }
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            .container {
+                box-shadow: none;
+            }
+            .back-button {
+                display: none;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="content">
+            <!-- HOME PAGE -->
+            <div id="home" class="page active">
+                <div class="logo">
+                    <h1>
+                        <span class="gypsy-text">
+                            <span>T</span><span>H</span><span>E</span>
+                            <span>G</span><span>Y</span><span>P</span><span>S</span><span>Y</span>
+                        </span>
+                    </h1>
+                </div>
+                <div class="tagline">Rooftop Kitchen & Bar</div>
+                
+                <div class="names">Anh & Nga</div>
+                <div class="subtitle">Please select your menu preference</div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-options">
+                    <div class="menu-card" onclick="showMenu('vietnamese')">
+                        <span class="icon">🍜</span>
+                        <h2>Vietnamese</h2>
+                        <p>Traditional Vietnamese cuisine featuring grilled octopus, abalone soup, and aromatic fish curry</p>
+                        <span class="btn">View Menu</span>
+                    </div>
+                    
+                    <div class="menu-card" onclick="showMenu('western')">
+                        <span class="icon">🥩</span>
+                        <h2>Western</h2>
+                        <p>Contemporary Western dishes with beef carpaccio, lamb pastilla, and premium wagyu tenderloin</p>
+                        <span class="btn">View Menu</span>
+                    </div>
+                </div>
+                
+                <div class="floral-accent">✿ ❦ ✿</div>
+            </div>
+            
+            <!-- VIETNAMESE MENU -->
+            <div id="vietnamese" class="page">
+                <div class="logo">
+                    <h1>
+                        <span class="gypsy-text">
+                            <span>T</span><span>H</span><span>E</span>
+                            <span>G</span><span>Y</span><span>P</span><span>S</span><span>Y</span>
+                        </span>
+                    </h1>
+                </div>
+                <div class="tagline">Rooftop Kitchen & Bar</div>
+                
+                <div class="names">Anh & Nga</div>
+                
+                <div class="menu-label">Vietnamese Menu</div>
+                
+                <div class="section-title">
+                    <h2>Amuse Bouche</h2>
+                    <p>Chef's Special "Mise en Bouche"</p>
+                    <p style="font-size: 16px; color: #888;">Khai Vị từ Chef</p>
+                </div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-item">
+                    <h3>Grilled Baby Octopus Salad, Tamarind Fish Sauce,<br>Mango, Watercress, Prawn Cracker</h3>
+                    <div class="vietnamese">
+                        Bach Tuộc Nướng, Sốt Mắm Me Chua Cay, Xoài,<br>
+                        Rau Cần Cua, Bánh Phồng Tôm
+                    </div>
+                </div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-item">
+                    <h3>Abalone Royal Soup, Shiitake, Prawn</h3>
+                    <div class="vietnamese">
+                        Súp Bào Ngư Hoàng Gia, Nấm Hương, Tôm
+                    </div>
+                </div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-item">
+                    <h3>Fish Curry, Satay, Spring Onion, Bread</h3>
+                    <div class="vietnamese">
+                        Cà Ri Cá, Sốt Sa Tế, Hành Lá, Bánh Mì
+                    </div>
+                </div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-item">
+                    <h3>Grilled Chicken Leg Boneless,<br>Sticky Rice, Five Spice Sauce</h3>
+                    <div class="vietnamese">
+                        Gà Nướng Ngũ Vị, Xôi Chiên Giòn, Sốt Ngũ Vị
+                    </div>
+                </div>
+                
+                <div class="floral-accent">✿ ❦ ✿</div>
+                
+                <div class="back-button">
+                    <button onclick="showMenu('home')">← Back to Menu Selection</button>
+                </div>
+            </div>
+            
+            <!-- WESTERN MENU -->
+            <div id="western" class="page">
+                <div class="logo">
+                    <h1>
+                        <span class="gypsy-text">
+                            <span>T</span><span>H</span><span>E</span>
+                            <span>G</span><span>Y</span><span>P</span><span>S</span><span>Y</span>
+                        </span>
+                    </h1>
+                </div>
+                <div class="tagline">Rooftop Kitchen & Bar</div>
+                
+                <div class="names">Anh & Nga</div>
+                
+                <div class="menu-label">Western Menu</div>
+                
+                <div class="section-title">
+                    <h2>Amuse Bouche</h2>
+                    <p>Chef's Special "Mise en Bouche"</p>
+                    <p style="font-size: 16px; color: #888;">Khai Vị từ Chef</p>
+                </div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-item western">
+                    <h3>Beef Carpaccio</h3>
+                    <div class="description">
+                        Artichoke, Rocket, Aged Parmesan, Olive Oil
+                    </div>
+                    <div class="vietnamese">
+                        BÒ SỐNG THÁI MỎNG, Bông A-ti-sô, Rau Cải Lòng,<br>
+                        Phô Mai Parmesan, Dầu Ô Liu
+                    </div>
+                </div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-item western">
+                    <h3>Goat Cheese Bánh Ré</h3>
+                    <div class="description">
+                        Goat Cheese Mousse, Sundried Tomato, Rocket,<br>
+                        Truffle Honey, Dukkah
+                    </div>
+                    <div class="vietnamese">
+                        BÁNH RÉ PHÔ MAI DÊ, Cà chua, Rau Cải Lòng,<br>
+                        Sốt Nấm Truffle Mật Ong, Gia Vị Dukkah
+                    </div>
+                </div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-item western">
+                    <h3>Lamb Pastilla</h3>
+                    <div class="description">
+                        Labneh, Mint Oil, Lime, Sumac, Raisin
+                    </div>
+                    <div class="vietnamese">
+                        BÁNH PÍA NHÂN CỪU, Dầu Húng, Chanh,<br>
+                        Gia Vị Sumac, Nho Khô
+                    </div>
+                </div>
+                
+                <div class="divider">❦ ❦ ❦</div>
+                
+                <div class="menu-item western">
+                    <h3>Tenderloin Wagyu</h3>
+                    <div class="description">
+                        "Phú Quốc" Pepper, Foie Gras Sauce, Broccoletti
+                    </div>
+                    <div class="vietnamese">
+                        THĂN NỘI BÒ, Tiêu Phú Quốc,<br>
+                        Sốt Gan Ngỗng, Bông Cải Xanh Baby
+                    </div>
+                </div>
+                
+                <div class="floral-accent">✿ ❦ ✿</div>
+                
+                <div class="back-button">
+                    <button onclick="showMenu('home')">← Back to Menu Selection</button>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        function showMenu(menuId) {
+            // Hide all pages
+            const pages = document.querySelectorAll('.page');
+            pages.forEach(page => page.classList.remove('active'));
+            
+            // Show selected page
+            document.getElementById(menuId).classList.add('active');
+            
+            // Scroll to top
+            window.scrollTo(0, 0);
+        }
+    </script>
+</body>
+</html>
